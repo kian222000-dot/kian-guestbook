@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guestbook</title>
+<script>if(window.self!==window.top){document.documentElement.className+=' embedded';}</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI","Tahoma",sans-serif;font-size:12px;color:#123;background:#6a97c9;
+    display:flex;justify-content:center;align-items:flex-start;padding:12px}
+  html.embedded,html.embedded body{height:100%}
+  html.embedded body{padding:0;background:#cfe6ff}
+  html.embedded .msn{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
+  html.embedded .title{display:none}
+
+  .msn{width:560px;background:linear-gradient(180deg,#eaf4ff,#cfe6ff);border:1px solid #7ba7d6;border-radius:6px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}
+  .title{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;color:#1c3f66;font-weight:600;
+    background:linear-gradient(180deg,#dcecff 0%,#bcdcff 50%,#a8d0fb 51%,#c6e4ff 100%);border-bottom:1px solid #8fb6e0}
+  .title .tico{display:flex;align-items:center;gap:6px}
+  .butterfly{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#bff0ff,#2aa0e6)}
+  .menu{display:flex;gap:16px;padding:5px 12px;color:#1e5fa8;background:linear-gradient(180deg,#e7f2ff,#d3e7ff);border-bottom:1px solid #a9cbec}
+  .body{display:flex;padding:10px;gap:10px;flex:1;min-height:0}
+  .side{display:flex;flex-direction:column;justify-content:space-between}
+  .ava{width:64px;height:64px;border-radius:8px;padding:3px;background:#fff;box-shadow:0 0 0 2px #7ede2a,0 0 10px #7ede2a,0 2px 5px rgba(0,0,0,.3)}
+  .ava svg{display:block;border-radius:5px}
+  .chatwrap{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .chat{flex:1;min-height:180px;background:#fff;border:1px solid #b9d5f0;border-radius:14px;padding:12px 14px;box-shadow:inset 0 1px 3px rgba(0,0,0,.08);overflow:auto}
+  .line{margin:0 0 9px;word-wrap:break-word}
+  .line .who{font-weight:700}
+  .line .msg{color:#222}
+  .sys{color:#8a8a8a;font-style:italic;text-align:center;margin:2px 0 10px}
+  .input{background:#fff;border:1px solid #b9d5f0;border-radius:8px}
+  .toolbar{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid #e2eefb}
+  .toolbar .em{width:18px;height:18px;border-radius:50%;display:inline-block}
+  .e1{background:radial-gradient(circle at 40% 35%,#ffe98a,#f5c518)}
+  .e2{background:radial-gradient(circle at 40% 35%,#ffd0e6,#ef73ad)}
+  .e3{background:radial-gradient(circle at 40% 35%,#cfe9ff,#5aa9e6)}
+  .toolbar .nm{margin-left:auto;display:flex;align-items:center;gap:5px;color:#3a6ea5}
+  .toolbar .nm input{border:1px solid #b9d5f0;border-radius:4px;padding:2px 6px;font-family:inherit;font-size:12px;width:130px}
+  .typebox{display:flex}
+  .typebox textarea{flex:1;border:0;resize:none;height:52px;padding:8px;font-family:inherit;font-size:13px;outline:none;background:transparent}
+  .send{align-self:stretch;margin:6px;padding:0 18px;border:1px solid #6aa6df;border-radius:6px;color:#124;font-weight:700;background:linear-gradient(#eaf6ff,#bfe0ff);cursor:pointer}
+  .send:active{background:linear-gradient(#bfe0ff,#eaf6ff)}
+  .foot{padding:6px 12px;color:#2b4a6b;font-weight:600;font-size:11px;background:linear-gradient(180deg,#d9ebff,#c4dcf7);border-top:1px solid #a9cbec}
+</style>
+</head>
+<body>
+  <div class="msn">
+    <div class="title">
+      <span class="tico"><span class="butterfly"></span> kiansbrain &lt;guestbook@kiansbrain.neocities.org&gt;</span>
+    </div>
+    <div class="menu"><span>Photos</span><span>Files</span><span>Video</span><span>Call</span><span>Games</span><span>Activities</span><span>Invite</span><span>Block</span></div>
+    <div class="body">
+      <div class="side">
+        <div class="ava"><svg width="58" height="58" viewBox="0 0 58 58"><rect width="58" height="58" fill="#f4f8fc"/><circle cx="29" cy="22" r="11" fill="#b7c2cc"/><path d="M10 52c2-13 12-18 19-18s17 5 19 18z" fill="#b7c2cc"/></svg></div>
+        <div class="ava"><svg width="58" height="58" viewBox="0 0 58 58"><rect width="58" height="58" fill="#f4f8fc"/><circle cx="29" cy="22" r="11" fill="#9fb0bd"/><path d="M10 52c2-13 12-18 19-18s17 5 19 18z" fill="#9fb0bd"/></svg></div>
+      </div>
+      <div class="chatwrap">
+        <div class="chat" id="chat"><div class="sys">loading messages…</div></div>
+        <div class="input">
+          <div class="toolbar">
+            <span class="em e1"></span><span class="em e2"></span><span class="em e3"></span>
+            <span class="nm">name: <input id="name" maxlength="40" placeholder="guest"></span>
+          </div>
+          <div class="typebox">
+            <textarea id="msg" maxlength="500" placeholder="type your message..."></textarea>
+            <button class="send" id="send">Send &#9658;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">Messenger Plus! — sign my guestbook ✦</div>
+  </div>
+
+<script>
+/* ====== put your Firebase Realtime Database URL between the quotes ====== */
+const DB_URL = "https://kiansbrain-gb-default-rtdb.europe-west1.firebasedatabase.app/";
+/* ======================================================================= */
+
+const chat=document.getElementById("chat");
+const nameI=document.getElementById("name");
+const msgI=document.getElementById("msg");
+const CONFIGURED = DB_URL.indexOf("REPLACE_WITH")===-1;
+
+const COLORS=["#c0157a","#1e7a1e","#1560c0","#a05a00","#7a2fb0","#0a8a8a","#c23b3b"];
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function colorFor(n){let h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return COLORS[h%COLORS.length];}
+function fmt(ts){try{const d=new Date(ts);return d.toLocaleDateString()+" "+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}catch(e){return "";}}
+
+function render(entries){
+  if(!entries.length){ chat.innerHTML='<div class="sys">✎ be the first to sign the guestbook!</div>'; return; }
+  let html='<div class="sys">✎ sign the guestbook — leave a message below!</div>';
+  entries.forEach(e=>{
+    const nm=esc(e.name||"guest"), m=esc(e.msg||"");
+    html+='<p class="line"><span class="who" style="color:'+colorFor(nm)+'">'+nm+'</span> '
+         +'<span class="msg">says: '+m+'</span> <span class="sys" style="display:inline;font-size:10px;color:#aaa">'+fmt(e.ts)+'</span></p>';
+  });
+  chat.innerHTML=html; chat.scrollTop=chat.scrollHeight;
+}
+
+const SAMPLE=[
+  {name:"xX_neonghost_Xx",msg:"omg the gorilla button got me GOOD lmao",ts:Date.now()-90000000},
+  {name:"lofi_lara",msg:"quagsire is so cute i dragged him everywhere",ts:Date.now()-60000000},
+  {name:"y2k_dreamer",msg:"this site is peak frutiger aero, love the water bg",ts:Date.now()-30000000}
+];
+
+async function load(){
+  if(!CONFIGURED){ render(SAMPLE); return; }
+  try{
+    const r=await fetch(DB_URL.replace(/\/$/,"")+"/guestbook.json");
+    const data=await r.json();
+    const arr = data ? Object.keys(data).map(k=>data[k]) : [];
+    arr.sort((a,b)=>(a.ts||0)-(b.ts||0));
+    render(arr.slice(-100));
+  }catch(e){ chat.innerHTML='<div class="sys">couldnt load the guestbook (is it set up?)</div>'; }
+}
+
+async function send(){
+  const name=(nameI.value.trim()||"guest").slice(0,40);
+  const msg=msgI.value.trim().slice(0,500);
+  if(!msg) return;
+  if(!CONFIGURED){ alert("Guestbook isn't connected yet — add your Firebase URL to guestbook.html first."); return; }
+  const entry={name:name,msg:msg,ts:Date.now()};
+  try{
+    await fetch(DB_URL.replace(/\/$/,"")+"/guestbook.json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(entry)});
+    msgI.value=""; load();
+  }catch(e){ alert("couldn't send your message — try again in a sec"); }
+}
+document.getElementById("send").addEventListener("click", send);
+msgI.addEventListener("keydown", e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send(); } });
+load();
+</script>
+</body>
+</html>
